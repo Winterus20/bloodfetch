@@ -1,0 +1,125 @@
+Lock {
+  deps: [
+    LockedDep {
+      name: "bloodcache"
+      url: "https://github.com/Winterus20/bloodcache.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.1.0"
+      commit: "d6255eaf91c6225f94a9dde1eb3eab200a2ea86c"
+      hash: "blake3:62c8798214169a6d2d47bc27c8a2d6e68e426c8e6f174db3f6a83463a7ab27d3"
+      deps: ["bloodjson"]
+      caps: [.Clock, .Fs]
+    }
+    LockedDep {
+      name: "bloodextract"
+      url: "https://github.com/Winterus20/bloodextract.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.1.0"
+      commit: "9ddb9606ca95182fc4be9109c4e804f13f52a82f"
+      hash: "blake3:e86941d37b6d8a361480805a6e7c73605ac95a39b01e4057a99f5ed2e0420ac2"
+      deps: ["bloodhtml", "bloodjson", "bloodtext"]
+    }
+    LockedDep {
+      name: "bloodhtml"
+      url: "https://github.com/Winterus20/bloodhtml.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.1.0"
+      commit: "ddda257738d2840df3ad1ff0e4530f721d08cdcb"
+      hash: "blake3:4eea24ec4bb4d91b4dd3338f6cc972f5763d503ba7ff8c88e8f15bc8ae1f98e6"
+      deps: ["bloodtext"]
+    }
+    LockedDep {
+      name: "bloodjson"
+      url: "https://github.com/Winterus20/bloodjson.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.1.0"
+      commit: "de3c15677ceb87c9ba0da8b8292bb1aeeaecc4c5"
+      hash: "blake3:62dbd0d2f24135fd5367251e8c490b80246060738884864cb6fd9a2ecb7729e6"
+    }
+    LockedDep {
+      name: "bloodpdftext"
+      url: "https://github.com/Winterus20/bloodpdftext.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.1.0"
+      commit: "7abb2031fe2e4ecbd9b159defe576ed94512b818"
+      hash: "blake3:6addf460b710d08818e47e110179041cf820b90afd64ec0c68c1fda9523485e7"
+      deps: ["pdf"]
+    }
+    LockedDep {
+      name: "bloodpreflight"
+      url: "https://github.com/Winterus20/bloodpreflight.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.1.0"
+      commit: "f6442d1fb7c68ae378436f7784a97d7a9077880e"
+      hash: "blake3:63bcd6fc2fd9a4dbe75049a13f20961676b3d5c9d83d53571fa084046c91f5cd"
+      deps: ["bloodtransport"]
+      caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+    }
+    LockedDep {
+      name: "bloodtext"
+      url: "https://github.com/Winterus20/bloodtext.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.1.0"
+      commit: "8d91c96bc777602234dcdcde6e580c2a9cc9c9be"
+      hash: "blake3:d554e59d548109e404a721f4ac5e14ffea0c8e9bbf07d64415be1074009992ca"
+    }
+    LockedDep {
+      name: "bloodtransport"
+      url: "https://github.com/Winterus20/bloodtransport.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.1.0"
+      commit: "b75dc21d39d852b5ca66420862ebc5c3181b7101"
+      hash: "blake3:80f56ef62a09a15a298fdc7d3d4486bcce883c3afe75026bac2b2723a57f90aa"
+      deps: ["http"]
+      caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+    }
+    LockedDep {
+      name: "http"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.0.22"
+      commit: "0d07ddcf89721ce27cff19f8a346029fc0f28937"
+      hash: "blake3:8d0f58c94baea36e66b64c931426f3673f28a199db947d452310556f4c67a2ed"
+      path: "pkg/http"
+      deps: ["schedule", "tls", "tls.io"]
+      caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+    }
+    LockedDep {
+      name: "pdf"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.0.22"
+      commit: "0d07ddcf89721ce27cff19f8a346029fc0f28937"
+      hash: "blake3:f488145d49f3458175f7d03f1e3c19286a8c85e129f0f74a3287860a8172c825"
+      path: "pkg/pdf"
+    }
+    LockedDep {
+      name: "schedule"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      commit: "0d07ddcf89721ce27cff19f8a346029fc0f28937"
+      hash: "blake3:be58b0059f69df33adeb0fc3751e03c27b0e687d43dd29049095d7ae8fe3979d"
+      path: "pkg/schedule"
+      caps: [.Clock]
+    }
+    LockedDep {
+      name: "tls"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      commit: "0d07ddcf89721ce27cff19f8a346029fc0f28937"
+      hash: "blake3:db457f8da8459849adaf68b9cf0b01a1ccba421094795c0dd6b8e22b614e0be9"
+      path: "pkg/tls"
+      caps: [.Fs]
+    }
+    LockedDep {
+      name: "tls.io"
+      url: "https://github.com/anomalyco/blood.git"
+      version: "0.1.0"
+      commit: "0d07ddcf89721ce27cff19f8a346029fc0f28937"
+      hash: "blake3:5b889cde0120ac9d0461bdd60bffd7ac3787cf22d3fb78521d266d775a959403"
+      path: "pkg/tls/io"
+      deps: ["tls"]
+      caps: [.Fs, .Net]
+    }
+  ]
+}

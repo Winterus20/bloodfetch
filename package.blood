@@ -1,0 +1,49 @@
+Package {
+    name: "bloodfetch"
+    version: "0.1.0"
+    entry: "bloodfetch.fetch"
+    toolchain: "0.0.22"
+    deps: [
+        Dep {
+            name: "bloodtransport"
+            source: .Git { url: "https://github.com/Winterus20/bloodtransport.git", tag: "v0.1.0" }
+            caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+        }
+        Dep {
+            name: "bloodpreflight"
+            source: .Git { url: "https://github.com/Winterus20/bloodpreflight.git", tag: "v0.1.0" }
+            caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+        }
+        Dep {
+            name: "bloodcache"
+            source: .Git { url: "https://github.com/Winterus20/bloodcache.git", tag: "v0.1.0" }
+            caps: [.Clock, .Fs]
+        }
+        Dep {
+            name: "bloodextract"
+            source: .Git { url: "https://github.com/Winterus20/bloodextract.git", tag: "v0.1.0" }
+        }
+        Dep {
+            name: "bloodpdftext"
+            source: .Git { url: "https://github.com/Winterus20/bloodpdftext.git", tag: "v0.1.0" }
+        }
+        Dep {
+            name: "bloodhtml"
+            source: .Git { url: "https://github.com/Winterus20/bloodhtml.git", tag: "v0.1.0" }
+        }
+        Dep {
+            name: "bloodjson"
+            source: .Git { url: "https://github.com/Winterus20/bloodjson.git", tag: "v0.1.0" }
+        }
+        Dep {
+            name: "bloodtext"
+            source: .Git { url: "https://github.com/Winterus20/bloodtext.git", tag: "v0.1.0" }
+        }
+    ]
+    grants: [
+        Grant { via: ["bloodtransport", "http"], caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Grant { via: ["bloodtransport", "http", "schedule"], caps: [.Clock] }
+        Grant { via: ["bloodtransport", "http", "tls"], caps: [.Fs] }
+        Grant { via: ["bloodtransport", "http", "tls.io"], caps: [.Fs, .Net] }
+    ]
+}

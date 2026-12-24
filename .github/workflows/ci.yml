@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Clang 16+
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+          clang --version
+
+      - name: Install Blood 0.0.22
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/anomalyco/blood/v0.0.22/tools/install/install.sh -o "$RUNNER_TEMP/blood-install.sh"
+          sh "$RUNNER_TEMP/blood-install.sh" --version 0.0.22
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+          "$HOME/.blood/bin/blood" --version
+
+      - name: Cache Blood package store
+        uses: actions/cache@v4
+        with:
+          path: |
+            .blood
+            ~/.cache/blood/pkgs
+          key: ${{ runner.os }}-blood-0.0.22-${{ hashFiles('package.blood', 'package.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-blood-0.0.22-
+
+      - name: Fetch packages
+        run: blood pkg fetch
+
+      - name: Check
+        run: blood check
+
+      - name: Test
+        run: blood test
